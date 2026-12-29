@@ -468,6 +468,6 @@ $env:AGENTOS_MODEL = "local"
 
 ## 项目来源与致谢
 
-本项目最初来自 [Rosolio/oslab2026-agentos](https://github.com/Rosolio/oslab2026-agentos) 的课程作业框架，最早的两次提交由 Rosolio 完成。第一至第三次迭代的实现、测试和文档由 goodfish6 在 fork 中继续完成，并整理为独立仓库 [goodfish6/agentos2026](https://github.com/goodfish6/agentos2026)。
+本项目最初来自 [Rosolio/oslab2026-agentos](https://github.com/Rosolio/oslab2026-agentos) 的课程作业框架，第一至第三次迭代的实现、测试和文档由 goodfish6 完成，并整理为独立仓库 [goodfish6/agentos2026](https://github.com/goodfish6/agentos2026)。
 
-本仓库保留完整 Git 历史，便于核对每次迭代；它不是在 GitHub 上通过 Fork 按钮创建的分支仓库。
+本仓库 `main` 分支的历史从第一次迭代的实现开始，保留第一至第三次迭代及后续整理提交；更早的基础提交可在原仓库查看。本仓库不是在 GitHub 上通过 Fork 按钮创建的分支仓库。
