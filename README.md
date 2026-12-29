@@ -2,11 +2,13 @@
 
 南京大学《操作系统设计与实现》2026 秋季学期期末项目。提交 PDF、TXT 或 Markdown 后，AgentOS 在本机提取文字，分块生成知识点摘要和复习题，最后输出 Markdown 报告。可以用命令行（CLI）或桌面界面（GUI）操作同一批任务。
 
+项目仓库：<https://github.com/goodfish6/agentos2026>
+
 **系统如何处理一份课件？** 一份资料对应一个任务，一个任务拆成多个文本块，每次读取、模型尝试和报告发布都有独立的操作记录。调度器据此决定谁可以运行、谁在等待，以及中断后从哪里继续。
 
-[本轮更新](#本轮更新) · [快速开始](#快速开始) · [PDF 与 OCR](#pdf-与-ocr) · [环境变量](#环境变量) · [模型与审批](#模型与审批) · [五大模块](#五大模块) · [命令速查](#命令速查) · [故障排查](#故障排查) · [测试与演示](#测试与演示)
+[本轮更新](#本轮更新) · [快速开始](#快速开始) · [PDF 与 OCR](#pdf-与-ocr) · [环境变量](#环境变量) · [模型与审批](#模型与审批) · [五大模块](#五大模块) · [命令速查](#命令速查) · [故障排查](#故障排查) · [测试与演示](#测试与演示) · [项目来源](#项目来源与致谢)
 
-[详细测试手册](test.md)
+[详细测试手册](test.md) · [课程文档](docs/README.md)
 
 ## 本轮更新
 
@@ -52,10 +54,18 @@
 
 以下示例使用 Windows PowerShell，在包含 `agentos` 子目录的仓库根目录执行。按步骤运行对应代码块。已有 `.venv` 时直接使用，不必重新创建或激活。
 
+首次获取仓库：
+
+```powershell
+git clone https://github.com/goodfish6/agentos2026.git
+Set-Location .\agentos2026
+```
+
+已有本地仓库时直接进入仓库根目录，无需重复克隆。
+
 ### 准备 Python
 
 ```powershell
-Set-Location "E:\大三上\操作系统设计与实现\AgentOS-fork"
 Test-Path .\.venv\Scripts\python.exe
 ```
 
@@ -65,17 +75,17 @@ Test-Path .\.venv\Scripts\python.exe
 
 ```powershell
 uv venv .venv
-uv pip install --python .\.venv\Scripts\python.exe pymupdf pypdf
+uv pip install --python .\.venv\Scripts\python.exe -r requirements.txt
 ```
 
 **使用 Python 自带的 venv**
 
 ```powershell
 py -m venv .venv
-.\.venv\Scripts\python.exe -m pip install pymupdf pypdf
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
 ```
 
-若已有虚拟环境但缺少 PDF 包，只执行对应的安装行。本文后续命令统一使用 `.venv` 里的解释器，避免 `py` 启动另一个没有依赖的 Python。
+若已有虚拟环境但缺少 PDF 包，只需执行对应的安装命令；依赖列表见 [requirements.txt](requirements.txt)。本文后续命令统一使用 `.venv` 里的解释器，避免 `py` 启动另一个没有依赖的 Python。
 
 ```powershell
 .\.venv\Scripts\python.exe -c "import sys, tkinter, pymupdf; print(sys.executable); print('Tk', tkinter.TkVersion); print(pymupdf.__file__)"
@@ -262,7 +272,7 @@ CLI 的 `run` 和 `watch` 在启动调度前先验证 Key。未设环境密钥�
 
 ```powershell
 $env:AGENTOS_MODEL = "deepseek"
-.\.venv\Scripts\python.exe -m agentos submit "E:\课程资料\lecture.pdf"
+.\.venv\Scripts\python.exe -m agentos submit "C:\课程资料\lecture.pdf"
 .\.venv\Scripts\python.exe -m agentos run
 .\.venv\Scripts\python.exe -m agentos status
 .\.venv\Scripts\python.exe -m agentos ops 1
@@ -394,7 +404,7 @@ $env:AGENTOS_MODEL = "local"
 | 子命令 | 作用与注意事项 |
 | --- | --- |
 | `submit "A.pdf" "B.txt"` | 手动提交一份或多份资料，内容哈希相同则复用已有任务 |
-| `watch "E:\收件箱" --interval 2` | 轮询目录第一层，PDF、TXT、MD 的大小与修改时间连续两次相同才提交，自动调度，Ctrl+C 停止。收件目录和报告目录请分开 |
+| `watch "C:\收件箱" --interval 2` | 轮询目录第一层，PDF、TXT、MD 的大小与修改时间连续两次相同才提交，自动调度，Ctrl+C 停止。收件目录和报告目录请分开 |
 | `run` / `run --limit 1` | 处理就绪队列 / 最多领取一次任务 |
 | `status` | 列出阶段、状态、进度、额度、重试时间及可选操作 |
 | `logs 1 --limit 50` | 最近 50 条任务事件。省略任务号可查看跨任务顺序 |
@@ -455,3 +465,9 @@ $env:AGENTOS_MODEL = "local"
 | [config.py](agentos/config.py) · [demo.py](agentos/demo.py) · [tests/](tests/) | 配置、故障演示与自动化回归 |
 
 </details>
+
+## 项目来源与致谢
+
+本项目最初来自 [Rosolio/oslab2026-agentos](https://github.com/Rosolio/oslab2026-agentos) 的课程作业框架，最早的两次提交由 Rosolio 完成。第一至第三次迭代的实现、测试和文档由 goodfish6 在 fork 中继续完成，并整理为独立仓库 [goodfish6/agentos2026](https://github.com/goodfish6/agentos2026)。
+
+本仓库保留完整 Git 历史，便于核对每次迭代；它不是在 GitHub 上通过 Fork 按钮创建的分支仓库。

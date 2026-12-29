@@ -1,0 +1,3 @@
+# PDF 文本提取与 OCR 页面渲染
+pymupdf
+pypdf

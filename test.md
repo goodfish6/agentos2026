@@ -4,11 +4,9 @@
 
 ## 准备环境
 
-打开 PowerShell，进入项目目录并创建本轮专用测试目录：
+打开 PowerShell，在仓库根目录创建本轮专用测试目录：
 
 ```powershell
-cd "E:\大三上\操作系统设计与实现\AgentOS-fork"
-
 $runId = Get-Date -Format "yyyyMMdd-HHmmss"
 $testRoot = Join-Path $env:TEMP "agentos-test-$runId"
 New-Item -ItemType Directory -Force -Path $testRoot | Out-Null
@@ -268,14 +266,14 @@ py -m agentos submit (Join-Path $testRoot "broken.pdf")
 tesseract --list-langs
 ```
 
-在隔离数据库中用 DeepSeek 和 OCR 处理这份 PDF：
+在隔离数据库中用 DeepSeek 和 OCR 处理一份扫描版 PDF（将下面的路径替换为实际文件）：
 
 ```powershell
 $env:AGENTOS_MODEL = "deepseek"
 $env:AGENTOS_DB = Join-Path $testRoot "deepseek.db"
 $env:AGENTOS_WORK = Join-Path $testRoot "deepseek-reports"
 py -m agentos status
-py -m agentos submit "E:/大三上/嵌入式系统概论/Lectures/Fall_Detection_projects_vscode_wokwi实验过程参考 (1).pdf"
+py -m agentos submit "C:\课程资料\扫描讲义.pdf"
 py -m agentos run
 py -m agentos status
 py -m agentos logs 1
